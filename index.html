@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2342" />
+  <title>إيرادات ومصاريف العميد</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #eef1f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f7f9fc;
+      --navy: #0f2342;
+      --navy-soft: #233e68;
+      --neon: #10b981;
+      --neon-bright: #22ff9a;
+      --neon-bg: rgba(16, 185, 129, 0.14);
+      --border: #d5dde8;
+      --text-muted: #5b6b84;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 35, 66, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      color: var(--navy);
+      min-height: 100vh;
+      padding-bottom: 88px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #e7ecf2 0%, #f5f7fa 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--neon-bright);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .login-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .login-sub {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--neon-bright);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-neon {
+      background: var(--neon);
+      color: var(--navy);
+    }
+
+    .btn-neon:hover {
+      background: #0ea572;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--bg-soft);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .quick-fill {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quick-fill .btn {
+      flex: 1;
+      font-size: 12px;
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--navy-soft);
+      line-height: 1.7;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--neon-bright);
+      border: 2px solid var(--neon);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      z-index: 80;
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--neon);
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      background: rgba(34, 255, 154, 0.16);
+      color: var(--neon-bright);
+      border: 1px solid var(--neon);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg-main);
+    }
+
+    .section-heading h2, .section-heading h3 {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subtab-btn {
+      background: var(--bg-soft);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--navy);
+      color: var(--neon-bright);
+      border-color: var(--navy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .multi-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .multi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .multi-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .multi-row > * {
+      flex: 1 1 150px;
+    }
+
+    .add-below-wrap {
+      margin-top: 6px;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .op-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .op-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .op-card.active-op {
+      border-color: var(--neon);
+      background: #f2fdf8;
+    }
+
+    .op-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .op-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .status-toggle-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-pill-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .status-pill-btn.selected-yes {
+      background: var(--neon);
+      color: var(--navy);
+      border-color: var(--neon);
+    }
+
+    .status-pill-btn.selected-no {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .update-extra-box {
+      background: #fff;
+      border: 1px dashed var(--neon);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .months-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .month-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .month-btn.active {
+      background: var(--neon);
+      color: var(--navy);
+      border-color: var(--neon);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: #fff;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--neon-bright);
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    td input, td select {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    .total-strip {
+      margin-top: 12px;
+      background: var(--neon-bg);
+      border: 1.5px solid var(--neon);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .stat-val.positive {
+      color: #059669;
+    }
+
+    .stat-val.negative {
+      color: var(--danger);
+    }
+
+    .flash-item-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--bg-soft);
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--neon-bright);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px;
+    }
+
+    .tag-neon {
+      background: var(--neon-bg);
+      color: var(--navy);
+      border: 1px solid var(--neon);
+    }
+
+    .preview-img {
+      max-width: 120px;
+      max-height: 95px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      margin: 4px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 3px solid var(--neon);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px;
+      z-index: 40;
+    }
+
+    .nav-main-btn {
+      flex: 1;
+      max-width: 340px;
+      background: transparent;
+      color: #dce5f2;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-main-btn.active {
+      background: var(--neon);
+      color: var(--navy);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 35, 66, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      border: 2px solid var(--neon);
+    }
+
+    @media print {
+      .topbar, .bottom-nav, .subtabs, .no-print, .btn, .toast-banner {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <!-- شاشة تسجيل الدخول -->
+  <section id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-badge">⚡ نظام إدارة متكامل</div>
+      <h1 class="login-title">إيرادات ومصاريف العميد</h1>
+      <p class="login-sub">سجّل الدخول كأدمن أو مستخدم للوصول إلى النظام</p>
+
+      <div id="loginError" class="error-msg hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">اسم المستخدم</label>
+          <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">تسجيل الدخول</button>
+      </form>
+
+      <div class="quick-fill">
+        <button type="button" class="btn btn-outline" onclick="fillLogin('admin')">دخول سريع أدمن</button>
+        <button type="button" class="btn btn-outline" onclick="fillLogin('user')">دخول سريع مستخدم</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button type="button" class="btn btn-neon" style="width:100%;" onclick="triggerInstallApp()">
+          📲 تثبيت كأيقونة على الموبايل / اللابتوب
+        </button>
+      </div>
+
+      <div class="hint-box">
+        <strong>بيانات الدخول الافتراضية:</strong><br />
+        • الأدمن: المستخدم <code>admin</code> — كلمة المرور <code>1234</code><br />
+        • المستخدم: المستخدم <code>user</code> — كلمة المرور <code>1234</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>إيرادات ومصاريف العميد</span>
+        <span id="roleBadge" class="role-pill"></span>
+        <span id="syncStatusPill" class="role-pill">جاري الربط...</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-neon btn-sm" onclick="triggerInstallApp()">
+          📲 تثبيت التطبيق
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tabFlash">
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" data-fsub="data" onclick="switchFlashSub('data')">
+            📋 البيانات
+          </button>
+          <button type="button" class="subtab-btn" data-fsub="ops" onclick="switchFlashSub('ops')">
+            🛠️ العمليات
+          </button>
+          <button type="button" class="subtab-btn" data-fsub="search" onclick="switchFlashSub('search')">
+            🔍 بحث سريع عن عميل
+          </button>
+          <button type="button" class="subtab-btn" data-fsub="pdf" onclick="switchFlashSub('pdf')">
+            📄 استخراج بيانات العميل (PDF)
+          </button>
+        </div>
+
+        <div id="fsub-data" class="card">
+          <div class="section-heading">
+            <h2>تسجيل بيانات الفلاشة والعميل</h2>
+            <span class="tag">ترحيل تلقائي للإيرادات حسب تاريخ الشراء</span>
+          </div>
+
+          <form id="flashForm">
+            <div class="form-group">
+              <label for="clientIdentity">الاسم ورقم التليفون (حقل واحد للعميل)</label>
+              <input
+                type="text"
+                id="clientIdentity"
+                placeholder="مثال: محمد علي - 01012345678"
+                required
+              />
+            </div>
+
+            <div class="multi-box">
+              <div class="multi-header">
+                <label style="margin:0;">الأقسام (حتى 7 أقسام باسم كل قسم)</label>
+                <button type="button" id="addSectionBtn" class="btn btn-neon btn-sm" onclick="addSectionField()">
+                  + إضافة قسم
+                </button>
+              </div>
+              <div id="sectionsContainer" class="sections-grid"></div>
+              <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+                <label for="selectedSection">اختيار القسم التابع له التسجيل</label>
+                <select id="selectedSection"></select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="multi-box">
+                <label>السيريال</label>
+                <div id="serialsList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addMultiInput('serialsList', 'رقم السيريال')">
+                    + إضافة سيريال
+                  </button>
+                </div>
+              </div>
+
+              <div class="multi-box">
+                <label>نوع الفلاشة</label>
+                <div id="typesList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addMultiInput('typesList', 'نوع الفلاشة (مثال: 64GB عميد)')">
+                    + إضافة نوع فلاشة
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="multi-box">
+                <label>التاريخ (يرحّل كل تاريخ لشهره الفعلي في الإيرادات)</label>
+                <div id="datesList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addDateInput()">
+                    + إضافة تاريخ آخر
+                  </button>
+                </div>
+              </div>
+
+              <div class="multi-box">
+                <label>السعر وطريقة التحصيل</label>
+                <div id="pricesList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addPriceInput()">
+                    + إضافة سعر آخر
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="deviceLicenses">عدد تراخيص الأجهزة (حقل ثابت)</label>
+                <input type="text" id="deviceLicenses" placeholder="مثال: 3 أجهزة" />
+              </div>
+              <div class="form-group">
+                <label for="clientCategory">تصنيف العميل (حقل ثابت)</label>
+                <input type="text" id="clientCategory" placeholder="مثال: محاسب / مكتب / شركة" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="multi-box">
+                <label>مدة الضمان</label>
+                <div id="warrantiesList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addMultiInput('warrantiesList', 'مدة الضمان (مثال: سنة واحدة)')">
+                    + إضافة مدة ضمان
+                  </button>
+                </div>
+              </div>
+
+              <div class="multi-box">
+                <label>ملاحظات</label>
+                <div id="notesList"></div>
+                <div class="add-below-wrap">
+                  <button type="button" class="btn btn-neon btn-sm" onclick="addMultiInput('notesList', 'ملاحظات إضافية...')">
+                    + إضافة ملاحظة أخرى
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="multi-box">
+              <label>إرفاق ملفات / صور (يتم ضغط الصور تلقائياً لخفة الأداء)</label>
+              <div id="attachmentsContainer"></div>
+              <div class="add-below-wrap">
+                <button type="button" class="btn btn-neon btn-sm" onclick="addAttachmentField()">
+                  + إرفاق ملف آخر
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="submit" class="btn btn-primary">💾 حفظ الفلاشة وترحيل الإيرادات</button>
+              <button type="button" class="btn btn-outline" onclick="resetFlashForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="fsub-ops" class="card hidden">
+          <div class="section-heading">
+            <h2>العمليات على الفلاشة (تحديث - صيانة - تجديد)</h2>
+            <span class="tag">مربوطة بالعميل وفلاشاته وترحّل للإيرادات حسب التاريخ</span>
+          </div>
+
+          <form id="opsForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="opsClientSelect">اختر العميل</label>
+                <select id="opsClientSelect" onchange="handleOpsClientChange()" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="opsFlashSelect">اختر الفلاشة المستهدفة (الأولى / الثانية / السيريال)</label>
+                <select id="opsFlashSelect" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="opsDate">تاريخ العملية (يُرحّل مبلغ التحديث لشهره الفعلي في الإيرادات)</label>
+                <input type="date" id="opsDate" required />
+              </div>
+            </div>
+
+            <div class="op-cards-grid">
+              <div id="opCard-update" class="op-card">
+                <div class="op-card-top">
+                  <h3 class="op-card-title">🔄 التحديث</h3>
+                  <div class="status-toggle-group">
+                    <button type="button" id="updYesBtn" class="status-pill-btn" onclick="setOpStatus('update', 'yes')">
+                      حصل
+                    </button>
+                    <button type="button" id="updNoBtn" class="status-pill-btn selected-no" onclick="setOpStatus('update', 'no')">
+                      لم يحصل
+                    </button>
+                  </div>
+                </div>
+
+                <div id="updateDetailsBox" class="update-extra-box hidden">
+                  <div class="form-group">
+                    <label for="updateTypeInput">نوع التحديث</label>
+                    <input type="text" id="updateTypeInput" placeholder="مثال: تحديث إصدار / إضافة قوائم" />
+                  </div>
+                  <div class="form-group">
+                    <label for="updatePriceInput">سعر التحديث (المبلغ المدفوع)</label>
+                    <input type="number" step="0.01" min="0" id="updatePriceInput" placeholder="0.00" />
+                  </div>
+                  <div class="form-group">
+                    <label for="updateMethodInput">طريقة التحصيل</label>
+                    <select id="updateMethodInput">
+                      <option value="فودافون كاش">فودافون كاش</option>
+                      <option value="كاش">كاش</option>
+                      <option value="إنستا باي">إنستا باي</option>
+                      <option value="تحويل بنكي">تحويل بنكي</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="updateReceiptFile">إرفاق صورة التحويل (تُنضغط تلقائياً)</label>
+                    <input type="file" id="updateReceiptFile" accept="image/*,.pdf" onchange="handleUpdateReceiptChange(event)" />
+                    <div id="updateReceiptPreview"></div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="updateNotesInput">ملاحظات التحديث</label>
+                  <textarea id="updateNotesInput" placeholder="اكتب أي ملاحظات خاصة بالتحديث هنا..."></textarea>
+                </div>
+              </div>
+
+              <div id="opCard-maint" class="op-card">
+                <div class="op-card-top">
+                  <h3 class="op-card-title">🔧 الصيانة</h3>
+                  <div class="status-toggle-group">
+                    <button type="button" id="mntYesBtn" class="status-pill-btn" onclick="setOpStatus('maint', 'yes')">
+                      حصل
+                    </button>
+                    <button type="button" id="mntNoBtn" class="status-pill-btn selected-no" onclick="setOpStatus('maint', 'no')">
+                      لم يحصل
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="maintNotesInput">ملاحظات الصيانة</label>
+                  <textarea id="maintNotesInput" placeholder="اكتب أي ملاحظات خاصة بالصيانة هنا..."></textarea>
+                </div>
+              </div>
+
+              <div id="opCard-renew" class="op-card">
+                <div class="op-card-top">
+                  <h3 class="op-card-title">🔁 التجديد</h3>
+                  <div class="status-toggle-group">
+                    <button type="button" id="renYesBtn" class="status-pill-btn" onclick="setOpStatus('renew', 'yes')">
+                      حصل
+                    </button>
+                    <button type="button" id="renNoBtn" class="status-pill-btn selected-no" onclick="setOpStatus('renew', 'no')">
+                      لم يحصل
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="renewNotesInput">ملاحظات التجديد</label>
+                  <textarea id="renewNotesInput" placeholder="اكتب أي ملاحظات خاصة بالتجديد هنا..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">✅ حفظ العمليات وترحيل الإيرادات</button>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+          <h3>سجل العمليات المسجلة</h3>
+          <div id="operationsHistoryList"></div>
+        </div>
+
+        <div id="fsub-search" class="card hidden">
+          <div class="section-heading">
+            <h2>بحث سريع عن عميل (هل اشترى من قبل؟)</h2>
+          </div>
+          <div class="form-group">
+            <label for="quickSearchInput">اكتب اسم العميل أو رقم تليفونه</label>
+            <input
+              type="text"
+              id="quickSearchInput"
+              placeholder="ابحث بالاسم أو رقم التليفون..."
+              oninput="renderQuickSearch()"
+            />
+          </div>
+          <div id="quickSearchResults"></div>
+        </div>
+
+        <div id="fsub-pdf" class="card hidden">
+          <div class="section-heading">
+            <h2>استخراج بيانات العميل في تقرير PDF</h2>
+            <button type="button" class="btn btn-neon" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+          </div>
+          <div class="form-group no-print">
+            <label for="pdfClientSelect">اختر العميل لعرض ملفه الكامل بكل الفلاشات والعمليات</label>
+            <select id="pdfClientSelect" onchange="renderPdfReport()"></select>
+          </div>
+          <div id="pdfReportContent"></div>
+        </div>
+      </section>
+
+      <section id="tabFinance" class="hidden">
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" data-finsub="income" onclick="switchFinanceSub('income')">
+            📈 الإيرادات
+          </button>
+          <button type="button" class="subtab-btn" data-finsub="expenses" onclick="switchFinanceSub('expenses')">
+            📉 المصاريف
+          </button>
+          <button type="button" class="subtab-btn" data-finsub="net" onclick="switchFinanceSub('net')">
+            ⚖️ صافي إيرادات ومصروفات السنة
+          </button>
+        </div>
+
+        <div id="monthsContainer" class="months-bar"></div>
+
+        <div id="fin-income" class="card">
+          <div class="section-heading">
+            <h2 id="incomeMonthTitle">إيرادات شهر يناير</h2>
+            <button type="button" class="btn btn-neon btn-sm" onclick="addIncomeRow()">+ إضافة سطر إيراد</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>سبب الإيراد</th>
+                  <th>اسم العميل</th>
+                  <th>رقم العميل</th>
+                  <th>المبلغ</th>
+                  <th>طريقة التحصيل</th>
+                  <th>ملاحظات</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="incomeTableBody"></tbody>
+            </table>
+          </div>
+          <div class="total-strip">
+            <span>إجمالي إيرادات الشهر:</span>
+            <span id="incomeMonthTotal">0.00</span>
+          </div>
+        </div>
+
+        <div id="fin-expenses" class="card hidden">
+          <div class="section-heading">
+            <h2 id="expenseMonthTitle">مصاريف شهر يناير</h2>
+            <button type="button" class="btn btn-neon btn-sm" onclick="addExpenseRow()">+ إضافة سطر مصروف</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>العملية</th>
+                  <th>المبلغ</th>
+                  <th>طريقة الدفع</th>
+                  <th>ملاحظات</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+          <div class="total-strip">
+            <span>إجمالي مصاريف الشهر:</span>
+            <span id="expenseMonthTotal">0.00</span>
+          </div>
+        </div>
+
+        <div id="fin-net" class="card hidden">
+          <div class="section-heading">
+            <h2>صافي إيرادات ومصروفات السنة</h2>
+            <span class="tag">إجمالي الإيرادات - إجمالي المصاريف</span>
+          </div>
+
+          <div class="summary-cards">
+            <div class="stat-card">
+              <div class="stat-label">إجمالي إيرادات السنة</div>
+              <div id="yearIncomeTotal" class="stat-val">0.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">إجمالي مصاريف السنة</div>
+              <div id="yearExpenseTotal" class="stat-val">0.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">صافي السنة</div>
+              <div id="yearNetTotal" class="stat-val positive">0.00</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشهر</th>
+                  <th>إجمالي الإيرادات</th>
+                  <th>إجمالي المصاريف</th>
+                  <th>الصافي</th>
+                </tr>
+              </thead>
+              <tbody id="netTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم إدارة الحسابات (خاص بالأدمن فقط) -->
+      <section id="tabAdmin" class="hidden">
+        <div class="card">
+          <div class="section-heading">
+            <h2>🔐 إعدادات حساب الأدمن</h2>
+            <span class="tag">تغيير اسم المستخدم وكلمة المرور للأدمن</span>
+          </div>
+          <form id="adminCredForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="newAdminUser">اسم مستخدم الأدمن</label>
+                <input type="text" id="newAdminUser" required />
+              </div>
+              <div class="form-group">
+                <label for="newAdminPass">كلمة مرور الأدمن</label>
+                <input type="text" id="newAdminPass" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 حفظ بيانات الأدمن</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">
+            <h2>👥 إدارة حسابات المستخدمين</h2>
+            <span class="tag tag-neon">إضافة / تعديل / حذف مستخدمين</span>
+          </div>
+
+          <form id="addUserForm" style="background:var(--bg-soft); border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px;">
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="newSubUserName">اسم المستخدم الجديد</label>
+                <input type="text" id="newSubUserName" placeholder="مثال: ahmed" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="newSubUserPass">كلمة المرور</label>
+                <input type="text" id="newSubUserPass" placeholder="مثال: 5678" required />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="submit" class="btn btn-neon">+ إضافة مستخدم جديد</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table style="min-width:460px;">
+              <thead>
+                <tr>
+                  <th>اسم المستخدم</th>
+                  <th>كلمة المرور</th>
+                  <th>تعديل</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-main-btn active" data-maintab="tabFlash" onclick="switchMainTab('tabFlash')">
+        💾 بيانات الفلاشات
+      </button>
+      <button type="button" class="nav-main-btn" data-maintab="tabFinance" onclick="switchMainTab('tabFinance')">
+        💰 إيرادات ومصاريف
+      </button>
+      <button type="button" id="navAdminBtn" class="nav-main-btn hidden" data-maintab="tabAdmin" onclick="switchMainTab('tabAdmin')">
+        👥 إدارة الحسابات
+      </button>
+    </nav>
+  </div>
+
+  <!-- نافذة مساعدة لتثبيت التطبيق على الموبايل أو اللابتوب -->
+  <div id="installHelpModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">📲 تثبيت كأيقونة على الموبايل أو اللابتوب</h3>
+      <p id="installHelpText" style="font-size:14px; line-height:1.8; color:var(--navy-soft);"></p>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-primary" onclick="closeInstallHelpModal()">تمام، فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Firestore (مزامنة كل المستخدمين) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // ضعي هنا بيانات مشروعك من Firebase Console -> Project settings -> Your apps
+    const firebaseConfig = {
+      apiKey: "AIzaSyBYMWABibyQuV6x4_cXWiOUn2kPZJ26meA",
+      authDomain: "alameed-flash.firebaseapp.com",
+      projectId: "alameed-flash",
+      storageBucket: "alameed-flash.firebasestorage.app",
+      messagingSenderId: "835659728451",
+      appId: "1:835659728451:web:6e990e73e1f39a83bc36f6",
+      measurementId: "G-HZ3SWZP16E"
+    };
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('ضع_بيانات_مشروعك_هنا');
+
+    let db = null;
+    let sharedDocRef = null;
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      sharedDocRef = doc(db, 'alameed_system', 'main_state');
+    }
+
+    window.cloudSync = {
+      enabled: isFirebaseConfigured,
+
+      async loadInitialCloudState(fallbackState) {
+        if (!isFirebaseConfigured || !sharedDocRef) {
+          window.setSyncPill('محلي فقط (أضف مفاتيح Firebase)', false);
+          return fallbackState;
+        }
+        try {
+          const snap = await getDoc(sharedDocRef);
+          if (snap.exists()) {
+            window.setSyncPill('متصل بـ Firestore (مشترك)', true);
+            return window.mergeWithDefaultState(snap.data());
+          } else {
+            const cleanSeed = window.sanitizeStateForCloud(fallbackState);
+            await setDoc(sharedDocRef, cleanSeed);
+            window.setSyncPill('متصل بـ Firestore (مشترك)', true);
+            return window.mergeWithDefaultState(cleanSeed);
+          }
+        } catch (err) {
+          console.error(err);
+          window.setSyncPill('وضع أوفلاين / تحقق من القواعد', false);
+          return fallbackState;
+        }
+      },
+
+      async pushCloudState(currentState) {
+        if (!isFirebaseConfigured || !sharedDocRef) return;
+        try {
+          const cleanPayload = window.sanitizeStateForCloud(currentState);
+          await setDoc(sharedDocRef, cleanPayload);
+          window.setSyncPill('متصل بـ Firestore (مشترك)', true);
+        } catch (err) {
+          console.error(err);
+          window.setSyncPill('تعذر الحفظ السحابي', false);
+        }
+      },
+
+      subscribeRealtime(onRemoteUpdate) {
+        if (!isFirebaseConfigured || !sharedDocRef) return;
+        onSnapshot(sharedDocRef, (snap) => {
+          if (snap.exists()) {
+            const remoteData = window.mergeWithDefaultState(snap.data());
+            onRemoteUpdate(remoteData);
+            window.setSyncPill('متصل بـ Firestore (مشترك)', true);
+          }
+        }, (err) => {
+          console.error(err);
+        });
+      }
+    };
+
+    window.dispatchEvent(new Event('firebaseReady'));
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'alameed_app_v3';
+    const MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    function createDefaultState() {
+      const income = {};
+      const expenses = {};
+      for (let m = 0; m < 12; m++) {
+        income[m] = [];
+        expenses[m] = [];
+      }
+      return {
+        auth: {
+          admin: { username: 'admin', password: '1234' },
+          users: [{ id: 'USR-DEFAULT', username: 'user', password: '1234' }]
+        },
+        sections: ['فلاشات عامة'],
+        clients: [],
+        operations: [],
+        income,
+        expenses
+      };
+    }
+
+    function normalizeMonthsMap(rawMap) {
+      const out = {};
+      for (let m = 0; m < 12; m++) {
+        const val = rawMap && (rawMap[m] ?? rawMap[String(m)]);
+        out[m] = Array.isArray(val) ? val : [];
+      }
+      return out;
+    }
+
+    window.mergeWithDefaultState = function (parsed) {
+      const def = createDefaultState();
+      if (!parsed || typeof parsed !== 'object') return def;
+      const rawAuth = parsed.auth || {};
+      let usersList = [];
+      if (Array.isArray(rawAuth.users)) {
+        usersList = rawAuth.users.filter(u => u && u.username);
+      } else if (rawAuth.user && rawAuth.user.username) {
+        usersList = [{ id: 'USR-LEGACY', username: rawAuth.user.username, password: rawAuth.user.password || '1234' }];
+      } else {
+        usersList = def.auth.users;
+      }
+      return {
+        auth: {
+          admin: { ...def.auth.admin, ...(rawAuth.admin || {}) },
+          users: usersList
+        },
+        sections: Array.isArray(parsed.sections) && parsed.sections.length ? parsed.sections : def.sections,
+        clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+        operations: Array.isArray(parsed.operations) ? parsed.operations : [],
+        income: normalizeMonthsMap(parsed.income),
+        expenses: normalizeMonthsMap(parsed.expenses)
+      };
+    };
+
+    window.sanitizeStateForCloud = function (st) {
+      const merged = window.mergeWithDefaultState(st);
+      return JSON.parse(JSON.stringify(merged));
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return window.mergeWithDefaultState(JSON.parse(raw));
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function loadSessionUser() {
+      try {
+        const raw = sessionStorage.getItem('alameed_session_user');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSessionUser(u) {
+      try {
+        if (u) sessionStorage.setItem('alameed_session_user', JSON.stringify(u));
+        else sessionStorage.removeItem('alameed_session_user');
+      } catch (e) {}
+    }
+
+    let state = loadLocalState();
+    let currentUser = loadSessionUser();
+    let currentMonthIndex = new Date().getMonth();
+    let pendingAttachments = [];
+    let opStatus = { update: 'no', maint: 'no', renew: 'no' };
+    let pendingUpdateReceipt = null;
+    let isApplyingRemote = false;
+
+    window.setSyncPill = function (text, ok) {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+      pill.textContent = text;
+      pill.style.borderColor = ok ? '#22ff9a' : '#fbbf24';
+      pill.style.color = ok ? '#22ff9a' : '#fde68a';
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تنبيه: الذاكرة المحلية ممتلئة، لكن نحاول الحفظ السحابي');
+      }
+      if (!isApplyingRemote && window.cloudSync) {
+        window.cloudSync.pushCloudState(state);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    /* ================= تثبيت التطبيق كأيقونة على الموبايل واللابتوب (PWA) ================= */
+    let deferredInstallPrompt = null;
+
+    function setupPwaManifest() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        const swCode = `
+          self.addEventListener('install', (e) => { self.skipWaiting(); });
+          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener('fetch', (e) => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice.outcome === 'accepted') {
+          showToast('تم تثبيت الأيقونة على جهازك بنجاح');
+        }
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const helpBox = document.getElementById('installHelpText');
+      if (isIOS) {
+        helpBox.innerHTML =
+          '• افتحي الرابط في متصفح <strong>Safari</strong>.<br/>' +
+          '• اضغطي على أيقونة المشاركة (مربع بداخله سهم لأعلى).<br/>' +
+          '• اختاري <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.';
+      } else {
+        helpBox.innerHTML =
+          '• على الموبايل (Chrome): اضغطي على الثلاث نقط <strong>⋮</strong> بالأعلى واختاري <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.<br/>' +
+          '• على اللابتوب (Chrome / Edge): اضغطي على أيقونة التثبيت في شريط العنوان بالأعلى أو من قائمة المتصفح اختاري <strong>تثبيت إيرادات ومصاريف العميد</strong>.';
+      }
+      document.getElementById('installHelpModal').classList.remove('hidden');
+    }
+
+    function closeInstallHelpModal() {
+      document.getElementById('installHelpModal').classList.add('hidden');
+    }
+
+    setupPwaManifest();
+
+    /* ================= ضغط الصور تلقائياً ================= */
+    function compressImageDataUrl(dataUrl, fileName, maxWidth = 900, quality = 0.62) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedUrl = canvas.toDataURL('image/jpeg', quality);
+          const cleanName = (fileName || 'image').replace(/\.[^/.]+$/, '') + '.jpg';
+          resolve({
+            name: cleanName,
+            type: 'image/jpeg',
+            dataUrl: compressedUrl
+          });
+        };
+        img.onerror = () => {
+          resolve({ name: fileName, type: 'image/jpeg', dataUrl });
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function processUploadedFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const rawUrl = reader.result;
+        if (file.type && file.type.startsWith('image/')) {
+          const compressed = await compressImageDataUrl(rawUrl, file.name);
+          callback(compressed);
+        } else {
+          callback({
+            name: file.name,
+            type: file.type,
+            dataUrl: rawUrl
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ================= الدخول والصلاحيات ================= */
+    function fillLogin(role) {
+      if (role === 'admin') {
+        document.getElementById('loginUsername').value = state.auth.admin.username;
+        document.getElementById('loginPassword').value = state.auth.admin.password;
+      } else {
+        const firstUser = (state.auth.users && state.auth.users[0]) || { username: 'user', password: '1234' };
+        document.getElementById('loginUsername').value = firstUser.username;
+        document.getElementById('loginPassword').value = firstUser.password;
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('loginError');
+
+      if (u === state.auth.admin.username && p === state.auth.admin.password) {
+        currentUser = { role: 'admin', username: u };
+        saveSessionUser(currentUser);
+        err.classList.add('hidden');
+        initApp();
+        return;
+      }
+
+      const matchedUser = (state.auth.users || []).find(acc => acc.username === u && acc.password === p);
+      if (matchedUser) {
+        currentUser = { role: 'user', username: matchedUser.username };
+        saveSessionUser(currentUser);
+        err.classList.add('hidden');
+        initApp();
+      } else {
+        err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        err.classList.remove('hidden');
+      }
+    });
+
+    function logout() {
+      currentUser = null;
+      saveSessionUser(null);
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginForm').reset();
+    }
+
+    function renderAdminPanel() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      document.getElementById('newAdminUser').value = state.auth.admin.username;
+      document.getElementById('newAdminPass').value = state.auth.admin.password;
+
+      const tbody = document.getElementById('usersTableBody');
+      const users = state.auth.users || [];
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا يوجد مستخدمون حالياً — أضف مستخدماً من الأعلى</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = users.map((u, idx) => `
+        <tr>
+          <td><input type="text" id="usrName_${idx}" value="${escapeAttr(u.username)}" /></td>
+          <td><input type="text" id="usrPass_${idx}" value="${escapeAttr(u.password)}" /></td>
+          <td>
+            <button type="button" class="btn btn-neon btn-sm" onclick="updateSubUser(${idx})">حفظ</button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteSubUser(${idx})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('adminCredForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const nu = document.getElementById('newAdminUser').value.trim();
+      const np = document.getElementById('newAdminPass').value.trim();
+      if (!nu || !np) return;
+      if ((state.auth.users || []).some(u => u.username === nu)) {
+        showToast('اسم المستخدم هذا مستخدم لحساب عادي بالفعل');
+        return;
+      }
+      state.auth.admin.username = nu;
+      state.auth.admin.password = np;
+      currentUser.username = nu;
+      saveSessionUser(currentUser);
+      saveState();
+      updateHeaderRoleBadge();
+      showToast('تم حفظ بيانات دخول الأدمن ومزامنتها');
+    });
+
+    document.getElementById('addUserForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const uname = document.getElementById('newSubUserName').value.trim();
+      const upass = document.getElementById('newSubUserPass').value.trim();
+      if (!uname || !upass) return;
+
+      if (uname === state.auth.admin.username || (state.auth.users || []).some(u => u.username === uname)) {
+        showToast('اسم المستخدم موجود بالفعل، اختر اسماً آخر');
+        return;
+      }
+
+      state.auth.users.push({
+        id: 'USR-' + Date.now(),
+        username: uname,
+        password: upass
+      });
+      saveState();
+      document.getElementById('addUserForm').reset();
+      renderAdminPanel();
+      showToast(`تم إضافة المستخدم (${uname}) بنجاح`);
+    });
+
+    function updateSubUser(idx) {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const newName = document.getElementById(`usrName_${idx}`).value.trim();
+      const newPass = document.getElementById(`usrPass_${idx}`).value.trim();
+      if (!newName || !newPass) {
+        showToast('يرجى إدخال اسم المستخدم وكلمة المرور');
+        return;
+      }
+      if (newName === state.auth.admin.username || state.auth.users.some((u, i) => i !== idx && u.username === newName)) {
+        showToast('اسم المستخدم مكرر، اختر اسماً مختلفاً');
+        return;
+      }
+      state.auth.users[idx].username = newName;
+      state.auth.users[idx].password = newPass;
+      saveState();
+      renderAdminPanel();
+      showToast('تم تحديث بيانات المستخدم بنجاح');
+    }
+
+    function deleteSubUser(idx) {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const removed = state.auth.users[idx];
+      state.auth.users.splice(idx, 1);
+      saveState();
+      renderAdminPanel();
+      showToast(`تم حذف المستخدم (${removed ? removed.username : ''})`);
+    }
+
+    function updateHeaderRoleBadge() {
+      if (!currentUser) return;
+      const isAdmin = currentUser.role === 'admin';
+      document.getElementById('roleBadge').textContent = isAdmin
+        ? `أدمن (${currentUser.username})`
+        : `مستخدم (${currentUser.username})`;
+      const navAdminBtn = document.getElementById('navAdminBtn');
+      if (navAdminBtn) {
+        navAdminBtn.classList.toggle('hidden', !isAdmin);
+      }
+    }
+
+    /* ================= تهيئة وتحديث الشاشات ================= */
+    function refreshAllViews(preserveFormInputs = false) {
+      updateHeaderRoleBadge();
+      renderSectionsUI();
+      if (!preserveFormInputs) {
+        resetFlashForm();
+        resetOpsForm();
+      } else {
+        populateClientSelects();
+        handleOpsClientChange();
+      }
+      renderOperationsHistory();
+      renderQuickSearch();
+      populateClientSelects();
+      renderPdfReport();
+      renderMonthsBar();
+      renderFinanceView();
+      if (currentUser && currentUser.role === 'admin') {
+        renderAdminPanel();
+      } else if (!document.getElementById('tabAdmin').classList.contains('hidden')) {
+        switchMainTab('tabFlash');
+      }
+    }
+
+    function initApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      refreshAllViews(false);
+    }
+
+    function switchMainTab(tabId) {
+      if (tabId === 'tabAdmin' && (!currentUser || currentUser.role !== 'admin')) {
+        tabId = 'tabFlash';
+      }
+      document.getElementById('tabFlash').classList.toggle('hidden', tabId !== 'tabFlash');
+      document.getElementById('tabFinance').classList.toggle('hidden', tabId !== 'tabFinance');
+      document.getElementById('tabAdmin').classList.toggle('hidden', tabId !== 'tabAdmin');
+      document.querySelectorAll('.nav-main-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.maintab === tabId);
+      });
+      if (tabId === 'tabFinance') {
+        renderMonthsBar();
+        renderFinanceView();
+      } else if (tabId === 'tabAdmin') {
+        renderAdminPanel();
+      } else {
+        populateClientSelects();
+        renderPdfReport();
+      }
+    }
+
+    function switchFlashSub(sub) {
+      ['data', 'ops', 'search', 'pdf'].forEach(k => {
+        document.getElementById('fsub-' + k).classList.toggle('hidden', k !== sub);
+      });
+      document.querySelectorAll('[data-fsub]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fsub === sub);
+      });
+      if (sub === 'ops') {
+        populateClientSelects();
+        handleOpsClientChange();
+        renderOperationsHistory();
+      } else if (sub === 'search') {
+        renderQuickSearch();
+      } else if (sub === 'pdf') {
+        populateClientSelects();
+        renderPdfReport();
+      }
+    }
+
+    /* ================= الأقسام (حتى 7 أقسام) ================= */
+    function renderSectionsUI() {
+      const container = document.getElementById('sectionsContainer');
+      const addBtn = document.getElementById('addSectionBtn');
+
+      container.innerHTML = '';
+      state.sections.forEach((secName, idx) => {
+        const div = document.createElement('div');
+        div.style.display = 'flex';
+        div.style.gap = '4px';
+        div.style.alignItems = 'center';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = secName;
+        inp.placeholder = `اسم القسم ${idx + 1}`;
+        inp.oninput = (e) => {
+          state.sections[idx] = e.target.value;
+          saveState();
+          syncSectionDropdown();
+        };
+        div.appendChild(inp);
+
+        if (state.sections.length > 1) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-danger btn-sm';
+          del.textContent = '×';
+          del.onclick = () => {
+            state.sections.splice(idx, 1);
+            saveState();
+            renderSectionsUI();
+          };
+          div.appendChild(del);
+        }
+
+        container.appendChild(div);
+      });
+
+      addBtn.disabled = state.sections.length >= 7;
+      addBtn.textContent = state.sections.length >= 7 ? 'الحد الأقصى 7 أقسام' : '+ إضافة قسم';
+      syncSectionDropdown();
+    }
+
+    function syncSectionDropdown() {
+      const select = document.getElementById('selectedSection');
+      const prev = select.value;
+      select.innerHTML = '';
+      state.sections.forEach((secName, i) => {
+        const labelText = (secName || '').trim() || `قسم ${i + 1}`;
+        const opt = document.createElement('option');
+        opt.value = labelText;
+        opt.textContent = labelText;
+        select.appendChild(opt);
+      });
+      if (prev && [...select.options].some(o => o.value === prev)) {
+        select.value = prev;
+      }
+    }
+
+    function addSectionField() {
+      if (state.sections.length >= 7) return;
+      state.sections.push(`قسم ${state.sections.length + 1}`);
+      saveState();
+      renderSectionsUI();
+    }
+
+    /* ================= حقول متعددة تحت كل حقل في البيانات ================= */
+    function addMultiInput(listId, placeholder) {
+      const list = document.getElementById(listId);
+      const row = document.createElement('div');
+      row.className = 'multi-row';
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = placeholder;
+      row.appendChild(inp);
+
+      if (list.children.length > 0) {
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-danger btn-sm';
+        rm.style.flex = '0 0 auto';
+        rm.textContent = 'حذف';
+        rm.onclick = () => row.remove();
+        row.appendChild(rm);
+      }
+
+      list.appendChild(row);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    }
+
+    function addDateInput(defaultDate = '') {
+      const list = document.getElementById('datesList');
+      const row = document.createElement('div');
+      row.className = 'multi-row';
+
+      const inp = document.createElement('input');
+      inp.type = 'date';
+      inp.value = defaultDate || todayISO();
+      row.appendChild(inp);
+
+      if (list.children.length > 0) {
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-danger btn-sm';
+        rm.style.flex = '0 0 auto';
+        rm.textContent = 'حذف';
+        rm.onclick = () => row.remove();
+        row.appendChild(rm);
+      }
+
+      list.appendChild(row);
+    }
+
+    function addPriceInput() {
+      const list = document.getElementById('pricesList');
+      const row = document.createElement('div');
+      row.className = 'multi-row';
+
+      const amt = document.createElement('input');
+      amt.type = 'number';
+      amt.step = '0.01';
+      amt.min = '0';
+      amt.placeholder = 'السعر (مثال: 1500)';
+
+      const method = document.createElement('select');
+      ['فودافون كاش', 'كاش', 'إنستا باي', 'تحويل بنكي'].forEach(m => {
+        const o = document.createElement('option');
+        o.value = m;
+        o.textContent = m;
+        method.appendChild(o);
+      });
+
+      row.appendChild(amt);
+      row.appendChild(method);
+
+      if (list.children.length > 0) {
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-danger btn-sm';
+        rm.style.flex = '0 0 auto';
+        rm.textContent = 'حذف';
+        rm.onclick = () => row.remove();
+        row.appendChild(rm);
+      }
+
+      list.appendChild(row);
+    }
+
+    function addAttachmentField() {
+      const container = document.getElementById('attachmentsContainer');
+      const idx = pendingAttachments.length;
+      pendingAttachments.push(null);
+
+      const row = document.createElement('div');
+      row.className = 'multi-row';
+
+      const fileInp = document.createElement('input');
+      fileInp.type = 'file';
+      fileInp.accept = 'image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt';
+      fileInp.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+          pendingAttachments[idx] = null;
+          return;
+        }
+        processUploadedFile(file, (processed) => {
+          pendingAttachments[idx] = processed;
+          renderAttachmentPreviews();
+        });
+      };
+
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'btn btn-danger btn-sm';
+      rm.style.flex = '0 0 auto';
+      rm.textContent = 'حذف';
+      rm.onclick = () => {
+        pendingAttachments[idx] = null;
+        row.remove();
+        renderAttachmentPreviews();
+      };
+
+      row.appendChild(fileInp);
+      row.appendChild(rm);
+      container.appendChild(row);
+    }
+
+    function renderAttachmentPreviews() {
+      let box = document.getElementById('attachmentPreviewStrip');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'attachmentPreviewStrip';
+        box.style.marginTop = '8px';
+        document.getElementById('attachmentsContainer').appendChild(box);
+      }
+      box.innerHTML = '';
+      pendingAttachments.filter(Boolean).forEach(att => {
+        if (att.type && att.type.startsWith('image/')) {
+          const img = document.createElement('img');
+          img.src = att.dataUrl;
+          img.alt = att.name;
+          img.className = 'preview-img';
+          box.appendChild(img);
+        } else {
+          const span = document.createElement('span');
+          span.className = 'tag';
+          span.textContent = `📎 ${att.name}`;
+          box.appendChild(span);
+        }
+      });
+    }
+
+    function resetFlashForm() {
+      document.getElementById('flashForm').reset();
+      document.getElementById('serialsList').innerHTML = '';
+      document.getElementById('typesList').innerHTML = '';
+      document.getElementById('datesList').innerHTML = '';
+      document.getElementById('pricesList').innerHTML = '';
+      document.getElementById('warrantiesList').innerHTML = '';
+      document.getElementById('notesList').innerHTML = '';
+      document.getElementById('attachmentsContainer').innerHTML = '';
+      pendingAttachments = [];
+
+      addMultiInput('serialsList', 'رقم السيريال');
+      addMultiInput('typesList', 'نوع الفلاشة (مثال: 64GB عميد)');
+      addDateInput(todayISO());
+      addPriceInput();
+      addMultiInput('warrantiesList', 'مدة الضمان (مثال: سنة واحدة)');
+      addMultiInput('notesList', 'ملاحظات إضافية...');
+      addAttachmentField();
+    }
+
+    function parseClientIdentity(rawText) {
+      const text = (rawText || '').trim();
+      const phoneMatch = text.match(/(\+?\d[\d\s-]{6,16}\d)/);
+      const phone = phoneMatch ? phoneMatch[1].trim() : '';
+      let name = phone ? text.replace(phoneMatch[0], '').replace(/[-–—|/،:]+$/g, '').replace(/^[-–—|/،:]+/g, '').trim() : text;
+      if (!name) name = text;
+      return { raw: text, name, phone };
+    }
+
+    function normalizeKey(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function findExistingClientIndex(identityObj) {
+      const cleanPhone = (identityObj.phone || '').replace(/\D/g, '');
+      const cleanName = normalizeKey(identityObj.name);
+      const cleanRaw = normalizeKey(identityObj.raw);
+
+      return state.clients.findIndex(c => {
+        const cPhone = (c.phone || '').replace(/\D/g, '');
+        if (cleanPhone && cPhone && cleanPhone === cPhone) return true;
+        return normalizeKey(c.name) === cleanName || normalizeKey(c.rawIdentity) === cleanRaw;
+      });
+    }
+
+    document.getElementById('flashForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const rawIdentity = document.getElementById('clientIdentity').value.trim();
+      if (!rawIdentity) return;
+
+      const identity = parseClientIdentity(rawIdentity);
+      const section = document.getElementById('selectedSection').value || 'فلاشات عامة';
+      const licenses = document.getElementById('deviceLicenses').value.trim();
+      const category = document.getElementById('clientCategory').value.trim();
+
+      const serials = [...document.querySelectorAll('#serialsList input')]
+        .map(i => i.value.trim()).filter(Boolean);
+      const types = [...document.querySelectorAll('#typesList input')]
+        .map(i => i.value.trim()).filter(Boolean);
+      const dates = [...document.querySelectorAll('#datesList input')]
+        .map(i => i.value).filter(Boolean);
+      const warranties = [...document.querySelectorAll('#warrantiesList input')]
+        .map(i => i.value.trim()).filter(Boolean);
+      const notes = [...document.querySelectorAll('#notesList input')]
+        .map(i => i.value.trim()).filter(Boolean);
+
+      const priceEntries = [...document.querySelectorAll('#pricesList .multi-row')].map(row => {
+        const amt = parseFloat(row.querySelector('input')?.value || '0');
+        const method = row.querySelector('select')?.value || 'كاش';
+        return { amount: isNaN(amt) ? 0 : amt, method };
+      }).filter(p => p.amount > 0);
+
+      const effectiveDates = dates.length ? dates : [todayISO()];
+      const attachments = pendingAttachments.filter(Boolean);
+
+      const flashRecord = {
+        id: 'FL-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        section,
+        serials,
+        types,
+        dates: effectiveDates,
+        prices: priceEntries,
+        warranties,
+        notes,
+        attachments,
+        createdAt: new Date().toISOString()
+      };
+
+      let clientIdx = findExistingClientIndex(identity);
+      if (clientIdx === -1) {
+        state.clients.push({
+          id: 'CL-' + Date.now(),
+          rawIdentity: identity.raw,
+          name: identity.name,
+          phone: identity.phone,
+          licenses,
+          category,
+          flashes: [flashRecord]
+        });
+        clientIdx = state.clients.length - 1;
+      } else {
+        const existing = state.clients[clientIdx];
+        existing.rawIdentity = identity.raw;
+        existing.name = identity.name || existing.name;
+        existing.phone = identity.phone || existing.phone;
+        if (licenses) existing.licenses = licenses;
+        if (category) existing.category = category;
+        existing.flashes.push(flashRecord);
+      }
+
+      const flashDesc = types.length ? `شراء فلاشة (${types.join(' + ')})` : `شراء فلاشة (${section})`;
+      priceEntries.forEach((p, idx) => {
+        const targetDate = effectiveDates[idx] || effectiveDates[0] || todayISO();
+        const mIdx = getMonthIndexFromDate(targetDate);
+        state.income[mIdx].push({
+          id: 'INC-' + Date.now() + '-' + idx + '-' + Math.floor(Math.random() * 1000),
+          source: 'flash',
+          refId: flashRecord.id,
+          date: targetDate,
+          reason: flashDesc,
+          clientName: identity.name,
+          clientPhone: identity.phone,
+          amount: p.amount,
+          method: p.method,
+          notes: serials.length ? `سيريال: ${serials.join(' / ')}` : section
+        });
+      });
+
+      saveState();
+      populateClientSelects();
+      renderOperationsHistory();
+      renderQuickSearch();
+      renderPdfReport();
+      renderMonthsBar();
+      renderFinanceView();
+      resetFlashForm();
+      showToast('تم حفظ بيانات الفلاشة ومزامنتها لجميع المستخدمين');
+    });
+
+    function getMonthIndexFromDate(dateStr) {
+      if (!dateStr) return new Date().getMonth();
+      const parts = dateStr.split('-');
+      if (parts.length >= 2) {
+        const m = parseInt(parts[1], 10) - 1;
+        if (m >= 0 && m <= 11) return m;
+      }
+      const dt = new Date(dateStr);
+      return isNaN(dt.getTime()) ? new Date().getMonth() : dt.getMonth();
+    }
+
+    /* ================= قسم العمليات (تحديث - صيانة - تجديد) ================= */
+    function populateClientSelects() {
+      const opsSelect = document.getElementById('opsClientSelect');
+      const pdfSelect = document.getElementById('pdfClientSelect');
+      const prevOps = opsSelect.value;
+      const prevPdf = pdfSelect.value;
+
+      opsSelect.innerHTML = '';
+      pdfSelect.innerHTML = '';
+
+      if (!state.clients.length) {
+        const o1 = document.createElement('option');
+        o1.value = '';
+        o1.textContent = '-- لا يوجد عملاء مسجلون بعد (سجّل عميلاً من قسم البيانات أولاً) --';
+        opsSelect.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = '';
+        o2.textContent = '-- لا يوجد عملاء مسجلون بعد --';
+        pdfSelect.appendChild(o2);
+        return;
+      }
+
+      state.clients.forEach(c => {
+        const label = `${c.name}${c.phone ? ' - ' + c.phone : ''} (${c.flashes.length} فلاشة)`;
+        const opt1 = document.createElement('option');
+        opt1.value = c.id;
+        opt1.textContent = label;
+        opsSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = c.id;
+        opt2.textContent = label;
+        pdfSelect.appendChild(opt2);
+      });
+
+      if (prevOps && [...opsSelect.options].some(o => o.value === prevOps)) {
+        opsSelect.value = prevOps;
+      }
+      if (prevPdf && [...pdfSelect.options].some(o => o.value === prevPdf)) {
+        pdfSelect.value = prevPdf;
+      }
+    }
+
+    function handleOpsClientChange() {
+      const clientId = document.getElementById('opsClientSelect').value;
+      const flashSelect = document.getElementById('opsFlashSelect');
+      flashSelect.innerHTML = '';
+
+      const client = state.clients.find(c => c.id === clientId);
+      if (!client || !client.flashes.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- لا توجد فلاشات لهذا العميل --';
+        flashSelect.appendChild(opt);
+        return;
+      }
+
+      client.flashes.forEach((fl, idx) => {
+        const orderLabel = idx === 0 ? 'الفلاشة الأولى' : idx === 1 ? 'الفلاشة الثانية' : `الفلاشة رقم ${idx + 1}`;
+        const typesTxt = fl.types.length ? fl.types.join(' / ') : fl.section;
+        const serialsTxt = fl.serials.length ? `سيريال: ${fl.serials.join(' / ')}` : 'بدون سيريال';
+        const dateTxt = fl.dates.length ? `تاريخ: ${fl.dates[0]}` : '';
+        const opt = document.createElement('option');
+        opt.value = fl.id;
+        opt.textContent = `${orderLabel} — ${typesTxt} (${serialsTxt})${dateTxt ? ' - ' + dateTxt : ''}`;
+        flashSelect.appendChild(opt);
+      });
+    }
+
+    function setOpStatus(kind, val) {
+      opStatus[kind] = val;
+
+      if (kind === 'update') {
+        document.getElementById('updYesBtn').classList.toggle('selected-yes', val === 'yes');
+        document.getElementById('updNoBtn').classList.toggle('selected-no', val === 'no');
+        document.getElementById('updateDetailsBox').classList.toggle('hidden', val !== 'yes');
+        document.getElementById('opCard-update').classList.toggle('active-op', val === 'yes');
+      } else if (kind === 'maint') {
+        document.getElementById('mntYesBtn').classList.toggle('selected-yes', val === 'yes');
+        document.getElementById('mntNoBtn').classList.toggle('selected-no', val === 'no');
+        document.getElementById('opCard-maint').classList.toggle('active-op', val === 'yes');
+      } else if (kind === 'renew') {
+        document.getElementById('renYesBtn').classList.toggle('selected-yes', val === 'yes');
+        document.getElementById('renNoBtn').classList.toggle('selected-no', val === 'no');
+        document.getElementById('opCard-renew').classList.toggle('active-op', val === 'yes');
+      }
+    }
+
+    function handleUpdateReceiptChange(e) {
+      const file = e.target.files[0];
+      const prev = document.getElementById('updateReceiptPreview');
+      prev.innerHTML = '';
+      if (!file) {
+        pendingUpdateReceipt = null;
+        return;
+      }
+      processUploadedFile(file, (processed) => {
+        pendingUpdateReceipt = processed;
+        if (processed.type && processed.type.startsWith('image/')) {
+          const img = document.createElement('img');
+          img.src = processed.dataUrl;
+          img.className = 'preview-img';
+          prev.appendChild(img);
+        } else {
+          const sp = document.createElement('span');
+          sp.className = 'tag';
+          sp.textContent = `📎 ${processed.name}`;
+          prev.appendChild(sp);
+        }
+      });
+    }
+
+    function resetOpsForm() {
+      document.getElementById('opsDate').value = todayISO();
+      setOpStatus('update', 'no');
+      setOpStatus('maint', 'no');
+      setOpStatus('renew', 'no');
+      document.getElementById('updateTypeInput').value = '';
+      document.getElementById('updatePriceInput').value = '';
+      document.getElementById('updateMethodInput').value = 'فودافون كاش';
+      document.getElementById('updateReceiptFile').value = '';
+      document.getElementById('updateReceiptPreview').innerHTML = '';
+      document.getElementById('updateNotesInput').value = '';
+      document.getElementById('maintNotesInput').value = '';
+      document.getElementById('renewNotesInput').value = '';
+      pendingUpdateReceipt = null;
+      handleOpsClientChange();
+    }
+
+    document.getElementById('opsForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const clientId = document.getElementById('opsClientSelect').value;
+      const flashId = document.getElementById('opsFlashSelect').value;
+      const opDate = document.getElementById('opsDate').value || todayISO();
+
+      const client = state.clients.find(c => c.id === clientId);
+      if (!client) {
+        showToast('برجاء اختيار عميل أولاً');
+        return;
+      }
+
+      const flashIdx = client.flashes.findIndex(f => f.id === flashId);
+      const flash = flashIdx !== -1 ? client.flashes[flashIdx] : null;
+      const flashLabel = flash
+        ? `${flashIdx === 0 ? 'الفلاشة الأولى' : flashIdx === 1 ? 'الفلاشة الثانية' : 'فلاشة #' + (flashIdx + 1)} (${flash.types.join('/') || flash.section} | سيريال: ${flash.serials.join('/') || '-'})`
+        : 'فلاشة غير محددة';
+
+      const updType = document.getElementById('updateTypeInput').value.trim();
+      const updPriceVal = parseFloat(document.getElementById('updatePriceInput').value || '0');
+      const updPrice = opStatus.update === 'yes' && !isNaN(updPriceVal) && updPriceVal > 0 ? updPriceVal : 0;
+      const updMethod = document.getElementById('updateMethodInput').value || 'فودافون كاش';
+      const updNotes = document.getElementById('updateNotesInput').value.trim();
+      const mntNotes = document.getElementById('maintNotesInput').value.trim();
+      const renNotes = document.getElementById('renewNotesInput').value.trim();
+
+      const opRecord = {
+        id: 'OP-' + Date.now(),
+        clientId: client.id,
+        clientName: client.name,
+        clientPhone: client.phone,
+        flashId: flash ? flash.id : '',
+        flashLabel,
+        date: opDate,
+        update: {
+          done: opStatus.update === 'yes',
+          type: updType,
+          price: updPrice,
+          method: updMethod,
+          receipt: opStatus.update === 'yes' ? pendingUpdateReceipt : null,
+          notes: updNotes
+        },
+        maint: {
+          done: opStatus.maint === 'yes',
+          notes: mntNotes
+        },
+        renew: {
+          done: opStatus.renew === 'yes',
+          notes: renNotes
+        }
+      };
+
+      state.operations.unshift(opRecord);
+
+      if (opRecord.update.done && opRecord.update.price > 0) {
+        const mIdx = getMonthIndexFromDate(opDate);
+        state.income[mIdx].push({
+          id: 'INC-OP-' + Date.now(),
+          source: 'op_update',
+          refId: opRecord.id,
+          date: opDate,
+          reason: `تحديث فلاشة${updType ? ' (' + updType + ')' : ''}`,
+          clientName: client.name,
+          clientPhone: client.phone,
+          amount: opRecord.update.price,
+          method: updMethod,
+          notes: updNotes || flashLabel
+        });
+      }
+
+      saveState();
+      resetOpsForm();
+      renderOperationsHistory();
+      renderPdfReport();
+      renderMonthsBar();
+      renderFinanceView();
+      showToast('تم حفظ العملية ومزامنتها لجميع المستخدمين');
+    });
+
+    function renderOperationsHistory() {
+      const box = document.getElementById('operationsHistoryList');
+      if (!state.operations.length) {
+        box.innerHTML = '<p style="color:var(--text-muted);">لا توجد عمليات مسجلة حتى الآن.</p>';
+        return;
+      }
+
+      box.innerHTML = state.operations.map(op => {
+        const updBadge = op.update.done
+          ? `<span class="tag tag-neon">تحديث: حصل${op.update.type ? ' (' + op.update.type + ')' : ''}${op.update.price > 0 ? ' - ' + formatMoney(op.update.price) : ''}</span>`
+          : `<span class="tag">تحديث: لم يحصل</span>`;
+        const mntBadge = op.maint.done
+          ? `<span class="tag tag-neon">صيانة: حصل</span>`
+          : `<span class="tag">صيانة: لم يحصل</span>`;
+        const renBadge = op.renew.done
+          ? `<span class="tag tag-neon">تجديد: حصل</span>`
+          : `<span class="tag">تجديد: لم يحصل</span>`;
+
+        const receiptHtml = op.update.receipt && op.update.receipt.dataUrl
+          ? (op.update.receipt.type && op.update.receipt.type.startsWith('image/')
+              ? `<div><strong>صورة التحويل:</strong><br/><img src="${op.update.receipt.dataUrl}" class="preview-img" alt="صورة التحويل" /></div>`
+              : `<div><strong>مرفق التحويل:</strong> <span class="tag">${op.update.receipt.name}</span></div>`)
+          : '';
+
+        return `
+          <div class="flash-item-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong>${op.clientName}${op.clientPhone ? ' - ' + op.clientPhone : ''}</strong>
+              <span><strong>التاريخ:</strong> ${op.date}</span>
+            </div>
+            <div style="margin:6px 0; font-size:13px; color:var(--navy-soft);">
+              <strong>الفلاشة المرتبطة:</strong> ${op.flashLabel}
+            </div>
+            <div style="margin:6px 0;">${updBadge} ${mntBadge} ${renBadge}</div>
+            <div style="font-size:13px; line-height:1.7;">
+              ${op.update.notes ? `<div><strong>ملاحظات التحديث:</strong> ${op.update.notes}</div>` : ''}
+              ${op.maint.notes ? `<div><strong>ملاحظات الصيانة:</strong> ${op.maint.notes}</div>` : ''}
+              ${op.renew.notes ? `<div><strong>ملاحظات التجديد:</strong> ${op.renew.notes}</div>` : ''}
+            </div>
+            ${receiptHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ================= بحث سريع عن عميل ================= */
+    function renderQuickSearch() {
+      const q = normalizeKey(document.getElementById('quickSearchInput').value);
+      const box = document.getElementById('quickSearchResults');
+
+      if (!state.clients.length) {
+        box.innerHTML = '<p style="color:var(--text-muted);">لا يوجد عملاء مسجلون بعد.</p>';
+        return;
+      }
+
+      const matches = state.clients.filter(c => {
+        if (!q) return true;
+        return normalizeKey(c.name).includes(q)
+          || normalizeKey(c.phone).includes(q)
+          || normalizeKey(c.rawIdentity).includes(q);
+      });
+
+      if (!matches.length) {
+        box.innerHTML = '<p style="color:var(--danger); font-weight:700;">لم يتم العثور على عميل مطابق.</p>';
+        return;
+      }
+
+      box.innerHTML = matches.map(c => {
+        const flashesHtml = c.flashes.map((fl, i) => `
+          <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; margin-top:8px;">
+            <strong>${i === 0 ? 'الفلاشة الأولى' : i === 1 ? 'الفلاشة الثانية' : 'فلاشة #' + (i + 1)}</strong> — قسم: <span class="tag">${fl.section}</span>
+            <div style="font-size:13px; margin-top:4px;">
+              <strong>الأنواع:</strong> ${fl.types.join(' ، ') || '-'} |
+              <strong>السيريالات:</strong> ${fl.serials.join(' ، ') || '-'} |
+              <strong>التواريخ:</strong> ${fl.dates.join(' ، ') || '-'}
+            </div>
+            <div style="font-size:13px; margin-top:4px;">
+              <strong>الأسعار:</strong> ${fl.prices.map(p => `${formatMoney(p.amount)} (${p.method})`).join(' ، ') || '-'}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="flash-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:16px;">${c.name}</strong>
+                ${c.phone ? `<span class="tag tag-neon">${c.phone}</span>` : ''}
+                ${c.licenses ? `<span class="tag">تراخيص: ${c.licenses}</span>` : ''}
+                ${c.category ? `<span class="tag">تصنيف: ${c.category}</span>` : ''}
+              </div>
+              <button type="button" class="btn btn-neon btn-sm" onclick="openClientPdf('${c.id}')">
+                📄 عرض تقرير PDF
+              </button>
+            </div>
+            ${flashesHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openClientPdf(clientId) {
+      switchFlashSub('pdf');
+      document.getElementById('pdfClientSelect').value = clientId;
+      renderPdfReport();
+    }
+
+    /* ================= استخراج بيانات العميل PDF ================= */
+    function renderPdfReport() {
+      const clientId = document.getElementById('pdfClientSelect').value;
+      const box = document.getElementById('pdfReportContent');
+      const client = state.clients.find(c => c.id === clientId);
+
+      if (!client) {
+        box.innerHTML = '<p style="color:var(--text-muted);">اختر عميلاً لعرض تقريره الكامل.</p>';
+        return;
+      }
+
+      const clientOps = state.operations.filter(o => o.clientId === client.id);
+      const lastUpdateOp = clientOps.find(o => o.update && o.update.done);
+      const lastUpdateText = lastUpdateOp
+        ? `نعم — بتاريخ ${lastUpdateOp.date}${lastUpdateOp.update.type ? ' (' + lastUpdateOp.update.type + ')' : ''}${lastUpdateOp.update.price > 0 ? ' — بمبلغ ' + formatMoney(lastUpdateOp.update.price) : ''}`
+        : 'لا يوجد تحديث مسجل حتى الآن';
+
+      const flashesSection = client.flashes.map((fl, idx) => {
+        const orderTitle = idx === 0 ? 'الفلاشة الأولى' : idx === 1 ? 'الفلاشة الثانية' : `الفلاشة رقم ${idx + 1}`;
+        const imgs = (fl.attachments || []).map(att =>
+          att.type && att.type.startsWith('image/')
+            ? `<img src="${att.dataUrl}" class="preview-img" alt="${att.name}" />`
+            : `<span class="tag">📎 ${att.name}</span>`
+        ).join('');
+
+        return `
+          <div class="flash-item-card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong>${orderTitle}</strong>
+              <span class="tag">القسم: ${fl.section}</span>
+            </div>
+            <div style="margin-top:8px; font-size:13px; line-height:1.8;">
+              <div><strong>تاريخ الشراء:</strong> ${fl.dates.join(' ، ') || '-'}</div>
+              <div><strong>نوع الفلاشة:</strong> ${fl.types.join(' ، ') || '-'}</div>
+              <div><strong>السيريال:</strong> ${fl.serials.join(' ، ') || '-'}</div>
+              <div><strong>السعر والتحصيل:</strong> ${fl.prices.map(p => `${formatMoney(p.amount)} (${p.method})`).join(' ، ') || '-'}</div>
+              <div><strong>مدة الضمان:</strong> ${fl.warranties.join(' ، ') || '-'}</div>
+              <div><strong>ملاحظات الفلاشة:</strong> ${fl.notes.join(' ، ') || '-'}</div>
+            </div>
+            ${imgs ? `<div style="margin-top:8px;"><strong>المرفقات والصور:</strong><br/>${imgs}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const opsSection = clientOps.length ? clientOps.map(op => {
+        const updStatus = op.update.done
+          ? `نعم${op.update.type ? ' — النوع: ' + op.update.type : ''}${op.update.price > 0 ? ' — السعر: ' + formatMoney(op.update.price) + ' (' + op.update.method + ')' : ''}`
+          : 'لا';
+        const mntStatus = op.maint.done ? 'نعم' : 'لا';
+        const renStatus = op.renew.done ? 'نعم' : 'لا';
+        const recImg = op.update.receipt && op.update.receipt.dataUrl
+          ? (op.update.receipt.type && op.update.receipt.type.startsWith('image/')
+              ? `<div style="margin-top:6px;"><strong>صورة التحويل:</strong><br/><img src="${op.update.receipt.dataUrl}" class="preview-img" alt="صورة التحويل" /></div>`
+              : `<div style="margin-top:6px;"><strong>مرفق التحويل:</strong> ${op.update.receipt.name}</div>`)
+          : '';
+
+        return `
+          <div class="flash-item-card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong>تاريخ العملية: ${op.date}</strong>
+              <span class="tag tag-neon">${op.flashLabel}</span>
+            </div>
+            <div style="margin-top:8px; font-size:13px; line-height:1.8;">
+              <div><strong>تحديث:</strong> ${updStatus}</div>
+              ${op.update.notes ? `<div><strong>ملاحظات التحديث:</strong> ${op.update.notes}</div>` : ''}
+              <div><strong>صيانة:</strong> ${mntStatus}</div>
+              ${op.maint.notes ? `<div><strong>ملاحظات الصيانة:</strong> ${op.maint.notes}</div>` : ''}
+              <div><strong>تجديد:</strong> ${renStatus}</div>
+              ${op.renew.notes ? `<div><strong>ملاحظات التجديد:</strong> ${op.renew.notes}</div>` : ''}
+            </div>
+            ${recImg}
+          </div>
+        `;
+      }).join('') : '<p style="color:var(--text-muted);">لا توجد عمليات مسجلة لهذا العميل.</p>';
+
+      box.innerHTML = `
+        <div class="card" style="background:var(--bg-soft);">
+          <h3 style="margin-top:0;">بيان العميل الشامل</h3>
+          <div class="grid-2" style="font-size:14px; line-height:1.9;">
+            <div><strong>الاسم:</strong> ${client.name}</div>
+            <div><strong>رقم التليفون:</strong> ${client.phone || '-'}</div>
+            <div><strong>عدد تراخيص الأجهزة:</strong> ${client.licenses || '-'}</div>
+            <div><strong>تصنيف العميل:</strong> ${client.category || '-'}</div>
+          </div>
+          <div style="margin-top:10px; padding:10px; border-radius:10px; background:#fff; border:1px solid var(--border); font-size:14px;">
+            <strong>حالة آخر تحديث:</strong> ${lastUpdateText}
+          </div>
+        </div>
+
+        <h3>الفلاشات المسجلة للعميل (${client.flashes.length})</h3>
+        ${flashesSection}
+
+        <h3>سجل العمليات (تحديث / صيانة / تجديد)</h3>
+        ${opsSection}
+      `;
+    }
+
+    /* ================= الإيرادات والمصاريف والصافي السنوي ================= */
+    function switchFinanceSub(sub) {
+      ['income', 'expenses', 'net'].forEach(k => {
+        document.getElementById('fin-' + k).classList.toggle('hidden', k !== sub);
+      });
+      document.querySelectorAll('[data-finsub]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.finsub === sub);
+      });
+      document.getElementById('monthsContainer').classList.toggle('hidden', sub === 'net');
+      renderFinanceView();
+    }
+
+    function renderMonthsBar() {
+      const bar = document.getElementById('monthsContainer');
+      bar.innerHTML = '';
+      MONTHS.forEach((mName, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'month-btn' + (idx === currentMonthIndex ? ' active' : '');
+        btn.textContent = mName;
+        btn.onclick = () => {
+          currentMonthIndex = idx;
+          renderMonthsBar();
+          renderFinanceView();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderFinanceView() {
+      document.getElementById('incomeMonthTitle').textContent = `إيرادات شهر ${MONTHS[currentMonthIndex]}`;
+      document.getElementById('expenseMonthTitle').textContent = `مصاريف شهر ${MONTHS[currentMonthIndex]}`;
+      renderIncomeTable();
+      renderExpenseTable();
+      renderNetYearTable();
+    }
+
+    function formatMoney(num) {
+      const n = parseFloat(num || 0);
+      return (isNaN(n) ? 0 : n).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function addIncomeRow() {
+      state.income[currentMonthIndex].push({
+        id: 'INC-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        date: todayISO(),
+        reason: '',
+        clientName: '',
+        clientPhone: '',
+        amount: 0,
+        method: 'كاش',
+        notes: ''
+      });
+      saveState();
+      renderIncomeTable();
+      renderNetYearTable();
+    }
+
+    function renderIncomeTable() {
+      const tbody = document.getElementById('incomeTableBody');
+      const rows = state.income[currentMonthIndex] || [];
+      tbody.innerHTML = '';
+
+      let total = 0;
+      rows.forEach((row, idx) => {
+        const amt = parseFloat(row.amount || 0);
+        if (!isNaN(amt)) total += amt;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input type="date" value="${row.date || ''}" onchange="updateIncomeField(${idx}, 'date', this.value)" /></td>
+          <td><input type="text" value="${escapeAttr(row.reason)}" placeholder="سبب الإيراد" onchange="updateIncomeField(${idx}, 'reason', this.value)" /></td>
+          <td><input type="text" value="${escapeAttr(row.clientName)}" placeholder="اسم العميل" onchange="updateIncomeField(${idx}, 'clientName', this.value)" /></td>
+          <td><input type="text" value="${escapeAttr(row.clientPhone)}" placeholder="رقم العميل" onchange="updateIncomeField(${idx}, 'clientPhone', this.value)" /></td>
+          <td><input type="number" step="0.01" value="${row.amount ?? 0}" onchange="updateIncomeField(${idx}, 'amount', parseFloat(this.value || 0))" /></td>
+          <td>
+            <select onchange="updateIncomeField(${idx}, 'method', this.value)">
+              ${['كاش', 'فودافون كاش', 'إنستا باي', 'تحويل بنكي'].map(m =>
+                `<option value="${m}" ${row.method === m ? 'selected' : ''}>${m}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td><input type="text" value="${escapeAttr(row.notes)}" placeholder="ملاحظات" onchange="updateIncomeField(${idx}, 'notes', this.value)" /></td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteIncomeRow(${idx})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('incomeMonthTotal').textContent = formatMoney(total);
+    }
+
+    function updateIncomeField(idx, field, val) {
+      state.income[currentMonthIndex][idx][field] = val;
+      saveState();
+      renderIncomeTable();
+      renderNetYearTable();
+    }
+
+    function deleteIncomeRow(idx) {
+      state.income[currentMonthIndex].splice(idx, 1);
+      saveState();
+      renderIncomeTable();
+      renderNetYearTable();
+    }
+
+    function addExpenseRow() {
+      state.expenses[currentMonthIndex].push({
+        id: 'EXP-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        date: todayISO(),
+        op: '',
+        amount: 0,
+        method: 'كاش',
+        notes: ''
+      });
+      saveState();
+      renderExpenseTable();
+      renderNetYearTable();
+    }
+
+    function renderExpenseTable() {
+      const tbody = document.getElementById('expenseTableBody');
+      const rows = state.expenses[currentMonthIndex] || [];
+      tbody.innerHTML = '';
+
+      let total = 0;
+      rows.forEach((row, idx) => {
+        const amt = parseFloat(row.amount || 0);
+        if (!isNaN(amt)) total += amt;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input type="date" value="${row.date || ''}" onchange="updateExpenseField(${idx}, 'date', this.value)" /></td>
+          <td><input type="text" value="${escapeAttr(row.op)}" placeholder="العملية" onchange="updateExpenseField(${idx}, 'op', this.value)" /></td>
+          <td><input type="number" step="0.01" value="${row.amount ?? 0}" onchange="updateExpenseField(${idx}, 'amount', parseFloat(this.value || 0))" /></td>
+          <td>
+            <select onchange="updateExpenseField(${idx}, 'method', this.value)">
+              ${['كاش', 'فودافون كاش', 'إنستا باي', 'تحويل بنكي'].map(m =>
+                `<option value="${m}" ${row.method === m ? 'selected' : ''}>${m}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td><input type="text" value="${escapeAttr(row.notes)}" placeholder="ملاحظات" onchange="updateExpenseField(${idx}, 'notes', this.value)" /></td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteExpenseRow(${idx})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('expenseMonthTotal').textContent = formatMoney(total);
+    }
+
+    function updateExpenseField(idx, field, val) {
+      state.expenses[currentMonthIndex][idx][field] = val;
+      saveState();
+      renderExpenseTable();
+      renderNetYearTable();
+    }
+
+    function deleteExpenseRow(idx) {
+      state.expenses[currentMonthIndex].splice(idx, 1);
+      saveState();
+      renderExpenseTable();
+      renderNetYearTable();
+    }
+
+    function renderNetYearTable() {
+      const tbody = document.getElementById('netTableBody');
+      tbody.innerHTML = '';
+
+      let yearInc = 0;
+      let yearExp = 0;
+
+      for (let m = 0; m < 12; m++) {
+        const mInc = (state.income[m] || []).reduce((s, r) => s + (parseFloat(r.amount || 0) || 0), 0);
+        const mExp = (state.expenses[m] || []).reduce((s, r) => s + (parseFloat(r.amount || 0) || 0), 0);
+        const mNet = mInc - mExp;
+        yearInc += mInc;
+        yearExp += mExp;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${MONTHS[m]}</strong></td>
+          <td>${formatMoney(mInc)}</td>
+          <td>${formatMoney(mExp)}</td>
+          <td style="font-weight:800; color:${mNet >= 0 ? '#059669' : '#dc2626'};">${formatMoney(mNet)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      const yearNet = yearInc - yearExp;
+      document.getElementById('yearIncomeTotal').textContent = formatMoney(yearInc);
+      document.getElementById('yearExpenseTotal').textContent = formatMoney(yearExp);
+      const netEl = document.getElementById('yearNetTotal');
+      netEl.textContent = formatMoney(yearNet);
+      netEl.className = 'stat-val ' + (yearNet >= 0 ? 'positive' : 'negative');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    async function bootCloudSync() {
+      if (!window.cloudSync) return;
+      const merged = await window.cloudSync.loadInitialCloudState(state);
+      state = merged;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      if (currentUser) {
+        refreshAllViews(true);
+      }
+
+      window.cloudSync.subscribeRealtime((remoteData) => {
+        isApplyingRemote = true;
+        state = remoteData;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (currentUser) {
+          refreshAllViews(true);
+        }
+        isApplyingRemote = false;
+      });
+    }
+
+    if (window.cloudSync) {
+      bootCloudSync();
+    } else {
+      window.addEventListener('firebaseReady', bootCloudSync, { once: true });
+    }
+
+    if (currentUser) {
+      initApp();
+    }
+  </script>
+</body>
+</html>
