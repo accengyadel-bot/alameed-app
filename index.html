@@ -188,17 +188,6 @@
       font-size: 12px;
     }
 
-    .hint-box {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--bg-soft);
-      border: 1px dashed var(--border);
-      font-size: 13px;
-      color: var(--navy-soft);
-      line-height: 1.7;
-    }
-
     .error-msg {
       color: var(--danger);
       background: #fef2f2;
@@ -689,12 +678,6 @@
           📲 تثبيت كأيقونة على الموبايل / اللابتوب
         </button>
       </div>
-
-      <div class="hint-box">
-        <strong>بيانات الدخول الافتراضية:</strong><br />
-        • الأدمن: المستخدم <code>admin</code> — كلمة المرور <code>1234</code><br />
-        • المستخدم: المستخدم <code>user</code> — كلمة المرور <code>1234</code>
-      </div>
     </div>
   </section>
 
@@ -1009,7 +992,7 @@
           <button type="button" class="subtab-btn" data-finsub="expenses" onclick="switchFinanceSub('expenses')">
             📉 المصاريف
           </button>
-          <button type="button" class="subtab-btn" data-finsub="net" onclick="switchFinanceSub('net')">
+          <button type="button" id="finNetTabBtn" class="subtab-btn" data-finsub="net" onclick="switchFinanceSub('net')">
             ⚖️ صافي إيرادات ومصروفات السنة
           </button>
         </div>
@@ -1019,54 +1002,140 @@
         <div id="fin-income" class="card">
           <div class="section-heading">
             <h2 id="incomeMonthTitle">إيرادات شهر يناير</h2>
-            <button type="button" class="btn btn-neon btn-sm" onclick="addIncomeRow()">+ إضافة سطر إيراد</button>
+            <button type="button" id="adminAddIncomeBtn" class="btn btn-neon btn-sm" onclick="addIncomeRow()">+ إضافة سطر إيراد</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>التاريخ</th>
-                  <th>سبب الإيراد</th>
-                  <th>اسم العميل</th>
-                  <th>رقم العميل</th>
-                  <th>المبلغ</th>
-                  <th>طريقة التحصيل</th>
-                  <th>ملاحظات</th>
-                  <th>حذف</th>
-                </tr>
-              </thead>
-              <tbody id="incomeTableBody"></tbody>
-            </table>
+
+          <!-- واجهة الأدمن: الجدول الكامل والإجمالي -->
+          <div id="adminIncomeView">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>سبب الإيراد</th>
+                    <th>اسم العميل</th>
+                    <th>رقم العميل</th>
+                    <th>المبلغ</th>
+                    <th>طريقة التحصيل</th>
+                    <th>ملاحظات</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="incomeTableBody"></tbody>
+              </table>
+            </div>
+            <div class="total-strip">
+              <span>إجمالي إيرادات الشهر:</span>
+              <span id="incomeMonthTotal">0.00</span>
+            </div>
           </div>
-          <div class="total-strip">
-            <span>إجمالي إيرادات الشهر:</span>
-            <span id="incomeMonthTotal">0.00</span>
+
+          <!-- واجهة المستخدم: إضافة إيراد جديد فقط بدون عرض البيانات السابقة أو الإجماليات -->
+          <div id="userIncomeEntryView" class="hidden">
+            <div class="tag tag-neon" style="margin-bottom:12px;">وضع الإدخال فقط — يتم ترحيل الإيراد للإدارة مباشرة</div>
+            <form id="userQuickIncomeForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="uIncDate">التاريخ</label>
+                  <input type="date" id="uIncDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="uIncReason">سبب الإيراد</label>
+                  <input type="text" id="uIncReason" placeholder="مثال: بيع فلاشة / تحديث" required />
+                </div>
+                <div class="form-group">
+                  <label for="uIncClientName">اسم العميل</label>
+                  <input type="text" id="uIncClientName" placeholder="اسم العميل" />
+                </div>
+                <div class="form-group">
+                  <label for="uIncClientPhone">رقم العميل</label>
+                  <input type="text" id="uIncClientPhone" placeholder="رقم التليفون" />
+                </div>
+                <div class="form-group">
+                  <label for="uIncAmount">المبلغ</label>
+                  <input type="number" step="0.01" min="0.01" id="uIncAmount" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="uIncMethod">طريقة التحصيل</label>
+                  <select id="uIncMethod">
+                    <option value="كاش">كاش</option>
+                    <option value="فودافون كاش">فودافون كاش</option>
+                    <option value="إنستا باي">إنستا باي</option>
+                    <option value="تحويل بنكي">تحويل بنكي</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="uIncNotes">ملاحظات</label>
+                <input type="text" id="uIncNotes" placeholder="ملاحظات إضافية..." />
+              </div>
+              <button type="submit" class="btn btn-primary">💾 حفظ الإيراد الجديد</button>
+            </form>
           </div>
         </div>
 
         <div id="fin-expenses" class="card hidden">
           <div class="section-heading">
             <h2 id="expenseMonthTitle">مصاريف شهر يناير</h2>
-            <button type="button" class="btn btn-neon btn-sm" onclick="addExpenseRow()">+ إضافة سطر مصروف</button>
+            <button type="button" id="adminAddExpenseBtn" class="btn btn-neon btn-sm" onclick="addExpenseRow()">+ إضافة سطر مصروف</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>التاريخ</th>
-                  <th>العملية</th>
-                  <th>المبلغ</th>
-                  <th>طريقة الدفع</th>
-                  <th>ملاحظات</th>
-                  <th>حذف</th>
-                </tr>
-              </thead>
-              <tbody id="expenseTableBody"></tbody>
-            </table>
+
+          <!-- واجهة الأدمن: الجدول الكامل والإجمالي -->
+          <div id="adminExpenseView">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>العملية</th>
+                    <th>المبلغ</th>
+                    <th>طريقة الدفع</th>
+                    <th>ملاحظات</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody"></tbody>
+              </table>
+            </div>
+            <div class="total-strip">
+              <span>إجمالي مصاريف الشهر:</span>
+              <span id="expenseMonthTotal">0.00</span>
+            </div>
           </div>
-          <div class="total-strip">
-            <span>إجمالي مصاريف الشهر:</span>
-            <span id="expenseMonthTotal">0.00</span>
+
+          <!-- واجهة المستخدم: إضافة مصروف جديد فقط بدون عرض البيانات السابقة أو الإجماليات -->
+          <div id="userExpenseEntryView" class="hidden">
+            <div class="tag tag-neon" style="margin-bottom:12px;">وضع الإدخال فقط — يتم ترحيل المصروف للإدارة مباشرة</div>
+            <form id="userQuickExpenseForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="uExpDate">التاريخ</label>
+                  <input type="date" id="uExpDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="uExpOp">العملية / بيان المصروف</label>
+                  <input type="text" id="uExpOp" placeholder="مثال: شراء مستلزمات / شحن" required />
+                </div>
+                <div class="form-group">
+                  <label for="uExpAmount">المبلغ</label>
+                  <input type="number" step="0.01" min="0.01" id="uExpAmount" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="uExpMethod">طريقة الدفع</label>
+                  <select id="uExpMethod">
+                    <option value="كاش">كاش</option>
+                    <option value="فودافون كاش">فودافون كاش</option>
+                    <option value="إنستا باي">إنستا باي</option>
+                    <option value="تحويل بنكي">تحويل بنكي</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="uExpNotes">ملاحظات</label>
+                <input type="text" id="uExpNotes" placeholder="ملاحظات إضافية..." />
+              </div>
+              <button type="submit" class="btn btn-primary">💾 حفظ المصروف الجديد</button>
+            </form>
           </div>
         </div>
 
@@ -1131,8 +1200,8 @@
 
         <div class="card">
           <div class="section-heading">
-            <h2>👥 إدارة حسابات المستخدمين</h2>
-            <span class="tag tag-neon">إضافة / تعديل / حذف مستخدمين</span>
+            <h2>👥 إدارة حسابات المستخدمين وقفل الأجهزة</h2>
+            <span class="tag tag-neon">كل مستخدم يُربط بأول جهاز يسجّل منه تلقائياً</span>
           </div>
 
           <form id="addUserForm" style="background:var(--bg-soft); border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px;">
@@ -1152,12 +1221,14 @@
           </form>
 
           <div class="table-wrap">
-            <table style="min-width:460px;">
+            <table style="min-width:640px;">
               <thead>
                 <tr>
                   <th>اسم المستخدم</th>
                   <th>كلمة المرور</th>
+                  <th>حالة الجهاز المعتمد</th>
                   <th>تعديل</th>
+                  <th>فك ربط الجهاز</th>
                   <th>حذف</th>
                 </tr>
               </thead>
@@ -1282,10 +1353,35 @@
 
   <script>
     const STORAGE_KEY = 'alameed_app_v3';
+    const DEVICE_ID_KEY = 'alameed_bound_device_id_v1';
     const MONTHS = [
       'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
       'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
     ];
+
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'DEV-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'DEV-FALLBACK-' + navigator.userAgent.length;
+      }
+    }
+
+    function getDeviceShortLabel() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'موبايل أندرويد';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'آيفون / آيباد';
+      if (/Windows/i.test(ua)) return 'كمبيوتر / لابتوب Windows';
+      if (/Mac/i.test(ua)) return 'جهاز Mac';
+      return 'جهاز معتمد';
+    }
+
+    const CURRENT_DEVICE_ID = getOrCreateDeviceId();
 
     function createDefaultState() {
       const income = {};
@@ -1297,7 +1393,7 @@
       return {
         auth: {
           admin: { username: 'admin', password: '1234' },
-          users: [{ id: 'USR-DEFAULT', username: 'user', password: '1234' }]
+          users: [{ id: 'USR-DEFAULT', username: 'user', password: '1234', boundDeviceId: '', boundDeviceLabel: '' }]
         },
         sections: ['فلاشات عامة'],
         clients: [],
@@ -1322,9 +1418,21 @@
       const rawAuth = parsed.auth || {};
       let usersList = [];
       if (Array.isArray(rawAuth.users)) {
-        usersList = rawAuth.users.filter(u => u && u.username);
+        usersList = rawAuth.users.filter(u => u && u.username).map(u => ({
+          id: u.id || ('USR-' + u.username),
+          username: u.username,
+          password: u.password || '1234',
+          boundDeviceId: u.boundDeviceId || '',
+          boundDeviceLabel: u.boundDeviceLabel || ''
+        }));
       } else if (rawAuth.user && rawAuth.user.username) {
-        usersList = [{ id: 'USR-LEGACY', username: rawAuth.user.username, password: rawAuth.user.password || '1234' }];
+        usersList = [{
+          id: 'USR-LEGACY',
+          username: rawAuth.user.username,
+          password: rawAuth.user.password || '1234',
+          boundDeviceId: rawAuth.user.boundDeviceId || '',
+          boundDeviceLabel: rawAuth.user.boundDeviceLabel || ''
+        }];
       } else {
         usersList = def.auth.users;
       }
@@ -1509,7 +1617,7 @@
       reader.readAsDataURL(file);
     }
 
-    /* ================= الدخول والصلاحيات ================= */
+    /* ================= الدخول والصلاحيات وقفل الجهاز ================= */
     function fillLogin(role) {
       if (role === 'admin') {
         document.getElementById('loginUsername').value = state.auth.admin.username;
@@ -1519,6 +1627,16 @@
         document.getElementById('loginUsername').value = firstUser.username;
         document.getElementById('loginPassword').value = firstUser.password;
       }
+    }
+
+    function verifyUserDeviceBinding(matchedUser) {
+      if (!matchedUser.boundDeviceId) {
+        matchedUser.boundDeviceId = CURRENT_DEVICE_ID;
+        matchedUser.boundDeviceLabel = getDeviceShortLabel();
+        saveState();
+        return true;
+      }
+      return matchedUser.boundDeviceId === CURRENT_DEVICE_ID;
     }
 
     document.getElementById('loginForm').addEventListener('submit', function (e) {
@@ -1537,6 +1655,11 @@
 
       const matchedUser = (state.auth.users || []).find(acc => acc.username === u && acc.password === p);
       if (matchedUser) {
+        if (!verifyUserDeviceBinding(matchedUser)) {
+          err.textContent = 'هذا الحساب مرتبط بجهاز آخر معتمد ولا يمكن فتحه من هذا الجهاز. تواصل مع الإدارة.';
+          err.classList.remove('hidden');
+          return;
+        }
         currentUser = { role: 'user', username: matchedUser.username };
         saveSessionUser(currentUser);
         err.classList.add('hidden');
@@ -1547,12 +1670,17 @@
       }
     });
 
-    function logout() {
+    function logout(reasonMsg) {
       currentUser = null;
       saveSessionUser(null);
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
       document.getElementById('loginForm').reset();
+      if (reasonMsg) {
+        const err = document.getElementById('loginError');
+        err.textContent = reasonMsg;
+        err.classList.remove('hidden');
+      }
     }
 
     function renderAdminPanel() {
@@ -1563,22 +1691,42 @@
       const tbody = document.getElementById('usersTableBody');
       const users = state.auth.users || [];
       if (!users.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا يوجد مستخدمون حالياً — أضف مستخدماً من الأعلى</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا يوجد مستخدمون حالياً — أضف مستخدماً من الأعلى</td></tr>';
         return;
       }
 
-      tbody.innerHTML = users.map((u, idx) => `
-        <tr>
-          <td><input type="text" id="usrName_${idx}" value="${escapeAttr(u.username)}" /></td>
-          <td><input type="text" id="usrPass_${idx}" value="${escapeAttr(u.password)}" /></td>
-          <td>
-            <button type="button" class="btn btn-neon btn-sm" onclick="updateSubUser(${idx})">حفظ</button>
-          </td>
-          <td>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteSubUser(${idx})">حذف</button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = users.map((u, idx) => {
+        const devStatus = u.boundDeviceId
+          ? `<span class="tag tag-neon">🔒 مربوط (${escapeAttr(u.boundDeviceLabel || 'جهاز معتمد')})</span>`
+          : `<span class="tag">🔓 غير مربوط بعد</span>`;
+        return `
+          <tr>
+            <td><input type="text" id="usrName_${idx}" value="${escapeAttr(u.username)}" /></td>
+            <td><input type="text" id="usrPass_${idx}" value="${escapeAttr(u.password)}" /></td>
+            <td>${devStatus}</td>
+            <td>
+              <button type="button" class="btn btn-neon btn-sm" onclick="updateSubUser(${idx})">حفظ</button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" onclick="unbindSubUserDevice(${idx})" ${!u.boundDeviceId ? 'disabled' : ''}>فك الربط</button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSubUser(${idx})">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function unbindSubUserDevice(idx) {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const target = state.auth.users[idx];
+      if (!target) return;
+      target.boundDeviceId = '';
+      target.boundDeviceLabel = '';
+      saveState();
+      renderAdminPanel();
+      showToast(`تم فك ربط الجهاز للمستخدم (${target.username}) — أول جهاز يفتح به الآن سيُعتمد له`);
     }
 
     document.getElementById('adminCredForm').addEventListener('submit', function (e) {
@@ -1615,7 +1763,9 @@
       state.auth.users.push({
         id: 'USR-' + Date.now(),
         username: uname,
-        password: upass
+        password: upass,
+        boundDeviceId: '',
+        boundDeviceLabel: ''
       });
       saveState();
       document.getElementById('addUserForm').reset();
@@ -1665,11 +1815,24 @@
 
     /* ================= تهيئة وتحديث الشاشات ================= */
     function refreshAllViews(preserveFormInputs = false) {
+      if (currentUser && currentUser.role === 'user') {
+        const matched = (state.auth.users || []).find(u => u.username === currentUser.username);
+        if (!matched) {
+          logout('تم إلغاء صلاحية هذا الحساب من الإدارة.');
+          return;
+        }
+        if (matched.boundDeviceId && matched.boundDeviceId !== CURRENT_DEVICE_ID) {
+          logout('هذا الحساب مرتبط بجهاز آخر معتمد ولا يمكن فتحه من هذا الجهاز.');
+          return;
+        }
+      }
+
       updateHeaderRoleBadge();
       renderSectionsUI();
       if (!preserveFormInputs) {
         resetFlashForm();
         resetOpsForm();
+        resetUserFinanceQuickForms();
       } else {
         populateClientSelects();
         handleOpsClientChange();
@@ -2518,19 +2681,39 @@
     }
 
     /* ================= الإيرادات والمصاريف والصافي السنوي ================= */
+    function isCurrentUserAdmin() {
+      return Boolean(currentUser && currentUser.role === 'admin');
+    }
+
+    function resetUserFinanceQuickForms() {
+      const incDate = document.getElementById('uIncDate');
+      const expDate = document.getElementById('uExpDate');
+      if (incDate) incDate.value = todayISO();
+      if (expDate) expDate.value = todayISO();
+    }
+
     function switchFinanceSub(sub) {
+      if (sub === 'net' && !isCurrentUserAdmin()) {
+        sub = 'income';
+      }
       ['income', 'expenses', 'net'].forEach(k => {
         document.getElementById('fin-' + k).classList.toggle('hidden', k !== sub);
       });
       document.querySelectorAll('[data-finsub]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.finsub === sub);
       });
-      document.getElementById('monthsContainer').classList.toggle('hidden', sub === 'net');
+      const showMonths = isCurrentUserAdmin() && sub !== 'net';
+      document.getElementById('monthsContainer').classList.toggle('hidden', !showMonths);
       renderFinanceView();
     }
 
     function renderMonthsBar() {
       const bar = document.getElementById('monthsContainer');
+      if (!isCurrentUserAdmin()) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
       bar.innerHTML = '';
       MONTHS.forEach((mName, idx) => {
         const btn = document.createElement('button');
@@ -2547,12 +2730,109 @@
     }
 
     function renderFinanceView() {
+      const adminMode = isCurrentUserAdmin();
+
+      const netTabBtn = document.getElementById('finNetTabBtn');
+      const adminAddInc = document.getElementById('adminAddIncomeBtn');
+      const adminAddExp = document.getElementById('adminAddExpenseBtn');
+      const adminIncView = document.getElementById('adminIncomeView');
+      const userIncView = document.getElementById('userIncomeEntryView');
+      const adminExpView = document.getElementById('adminExpenseView');
+      const userExpView = document.getElementById('userExpenseEntryView');
+
+      if (netTabBtn) netTabBtn.classList.toggle('hidden', !adminMode);
+      if (adminAddInc) adminAddInc.classList.toggle('hidden', !adminMode);
+      if (adminAddExp) adminAddExp.classList.toggle('hidden', !adminMode);
+      if (adminIncView) adminIncView.classList.toggle('hidden', !adminMode);
+      if (userIncView) userIncView.classList.toggle('hidden', adminMode);
+      if (adminExpView) adminExpView.classList.toggle('hidden', !adminMode);
+      if (userExpView) userExpView.classList.toggle('hidden', adminMode);
+
+      if (!adminMode) {
+        document.getElementById('monthsContainer').classList.add('hidden');
+        if (!document.getElementById('fin-net').classList.contains('hidden')) {
+          switchFinanceSub('income');
+          return;
+        }
+        document.getElementById('incomeMonthTitle').textContent = 'تسجيل إيراد جديد';
+        document.getElementById('expenseMonthTitle').textContent = 'تسجيل مصروف جديد';
+        if (!document.getElementById('uIncDate').value) document.getElementById('uIncDate').value = todayISO();
+        if (!document.getElementById('uExpDate').value) document.getElementById('uExpDate').value = todayISO();
+        return;
+      }
+
       document.getElementById('incomeMonthTitle').textContent = `إيرادات شهر ${MONTHS[currentMonthIndex]}`;
       document.getElementById('expenseMonthTitle').textContent = `مصاريف شهر ${MONTHS[currentMonthIndex]}`;
       renderIncomeTable();
       renderExpenseTable();
       renderNetYearTable();
     }
+
+    document.getElementById('userQuickIncomeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const dt = document.getElementById('uIncDate').value || todayISO();
+      const reason = document.getElementById('uIncReason').value.trim();
+      const clientName = document.getElementById('uIncClientName').value.trim();
+      const clientPhone = document.getElementById('uIncClientPhone').value.trim();
+      const amount = parseFloat(document.getElementById('uIncAmount').value || '0');
+      const method = document.getElementById('uIncMethod').value || 'كاش';
+      const notes = document.getElementById('uIncNotes').value.trim();
+
+      if (!reason || isNaN(amount) || amount <= 0) {
+        showToast('برجاء إدخال سبب الإيراد ومبلغ صحيح');
+        return;
+      }
+
+      const mIdx = getMonthIndexFromDate(dt);
+      state.income[mIdx].push({
+        id: 'INC-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        source: 'user_entry',
+        enteredBy: currentUser ? currentUser.username : 'user',
+        date: dt,
+        reason,
+        clientName,
+        clientPhone,
+        amount,
+        method,
+        notes
+      });
+
+      saveState();
+      document.getElementById('userQuickIncomeForm').reset();
+      document.getElementById('uIncDate').value = todayISO();
+      showToast('تم حفظ الإيراد الجديد وترحيله للإدارة بنجاح');
+    });
+
+    document.getElementById('userQuickExpenseForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const dt = document.getElementById('uExpDate').value || todayISO();
+      const op = document.getElementById('uExpOp').value.trim();
+      const amount = parseFloat(document.getElementById('uExpAmount').value || '0');
+      const method = document.getElementById('uExpMethod').value || 'كاش';
+      const notes = document.getElementById('uExpNotes').value.trim();
+
+      if (!op || isNaN(amount) || amount <= 0) {
+        showToast('برجاء إدخال بيان المصروف ومبلغ صحيح');
+        return;
+      }
+
+      const mIdx = getMonthIndexFromDate(dt);
+      state.expenses[mIdx].push({
+        id: 'EXP-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        source: 'user_entry',
+        enteredBy: currentUser ? currentUser.username : 'user',
+        date: dt,
+        op,
+        amount,
+        method,
+        notes
+      });
+
+      saveState();
+      document.getElementById('userQuickExpenseForm').reset();
+      document.getElementById('uExpDate').value = todayISO();
+      showToast('تم حفظ المصروف الجديد وترحيله للإدارة بنجاح');
+    });
 
     function formatMoney(num) {
       const n = parseFloat(num || 0);
@@ -2563,6 +2843,7 @@
     }
 
     function addIncomeRow() {
+      if (!isCurrentUserAdmin()) return;
       state.income[currentMonthIndex].push({
         id: 'INC-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         date: todayISO(),
@@ -2579,6 +2860,7 @@
     }
 
     function renderIncomeTable() {
+      if (!isCurrentUserAdmin()) return;
       const tbody = document.getElementById('incomeTableBody');
       const rows = state.income[currentMonthIndex] || [];
       tbody.innerHTML = '';
@@ -2612,6 +2894,7 @@
     }
 
     function updateIncomeField(idx, field, val) {
+      if (!isCurrentUserAdmin()) return;
       state.income[currentMonthIndex][idx][field] = val;
       saveState();
       renderIncomeTable();
@@ -2619,6 +2902,7 @@
     }
 
     function deleteIncomeRow(idx) {
+      if (!isCurrentUserAdmin()) return;
       state.income[currentMonthIndex].splice(idx, 1);
       saveState();
       renderIncomeTable();
@@ -2626,6 +2910,7 @@
     }
 
     function addExpenseRow() {
+      if (!isCurrentUserAdmin()) return;
       state.expenses[currentMonthIndex].push({
         id: 'EXP-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         date: todayISO(),
@@ -2640,6 +2925,7 @@
     }
 
     function renderExpenseTable() {
+      if (!isCurrentUserAdmin()) return;
       const tbody = document.getElementById('expenseTableBody');
       const rows = state.expenses[currentMonthIndex] || [];
       tbody.innerHTML = '';
@@ -2671,6 +2957,7 @@
     }
 
     function updateExpenseField(idx, field, val) {
+      if (!isCurrentUserAdmin()) return;
       state.expenses[currentMonthIndex][idx][field] = val;
       saveState();
       renderExpenseTable();
@@ -2678,6 +2965,7 @@
     }
 
     function deleteExpenseRow(idx) {
+      if (!isCurrentUserAdmin()) return;
       state.expenses[currentMonthIndex].splice(idx, 1);
       saveState();
       renderExpenseTable();
@@ -2685,6 +2973,7 @@
     }
 
     function renderNetYearTable() {
+      if (!isCurrentUserAdmin()) return;
       const tbody = document.getElementById('netTableBody');
       tbody.innerHTML = '';
 
